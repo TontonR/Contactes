@@ -9,6 +9,7 @@
         per poder mostrar notificacions. En versions anteriors no cal.
     -->
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="com.android.alarm.permission.SET_ALARM" />
 
     <application
         android:allowBackup="true"

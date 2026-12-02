@@ -5,12 +5,13 @@ import android.net.Uri
 object ContactesRepository {
     private val contactes = mutableListOf<Contacte>()
     private val favorits = mutableSetOf<Int>()
+    private val fotos = mutableMapOf<Int, Uri>()
 
     val llista: List<Contacte>
         get() = contactes
 
     fun contacte(id: Int): Contacte?{
-        return contactes.firstOrNull()
+        return contactes.firstOrNull() {it.id == id}
     }
 
     fun actualitza(novs: List<Contacte>) {
@@ -24,9 +25,9 @@ object ContactesRepository {
 
     fun alternaFavorit(id: Int) {
         if (esFavorit(id)) {
-            favorits.add(id);
+            favorits.remove(id);
         } else {
-            favorits.remove(id)
+            favorits.add(id)
         }
     }
 
@@ -39,13 +40,12 @@ object ContactesRepository {
         }
     }
 
-    fun desaFoto(id: Int, uri: String){
-        val c = contacte(id)!!;
-        c.urlAvatar = uri;
+    fun desaFoto(id: Int, uri: Uri){
+        fotos[id] = uri
     }
 
-    fun foto(id: Int): String{
-        return contacte(id)!!.urlAvatar;
+    fun foto(id: Int): Uri?{
+        return fotos[id]
     }
 
 }

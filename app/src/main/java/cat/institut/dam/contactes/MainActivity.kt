@@ -93,6 +93,11 @@ class MainActivity : AppCompatActivity() {
         carrega()
     }
 
+    override fun onResume() {
+        super.onResume()
+        adapter.notifyDataSetChanged()
+    }
+
     /**
      * TODO 5: carrega els contactes.
      *
