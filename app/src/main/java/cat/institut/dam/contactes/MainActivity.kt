@@ -62,7 +62,9 @@ class MainActivity : AppCompatActivity() {
         //         rvContactes.adapter = adapter
         adapter = ContacteAdapter(
             onContacteClick = { contacte ->
-                Toast.makeText(this, contacte.nom, Toast.LENGTH_SHORT).show()
+                val intent = Intent(this, ContacteDetallActivity::class.java)
+                intent.putExtra(ContacteDetallActivity.EXTRA_ID, contacte.id)
+                startActivity(intent)
             },
             onFavoriteClick = { contacte ->
                 ContactesRepository.alternaFavorit(contacte.id)
