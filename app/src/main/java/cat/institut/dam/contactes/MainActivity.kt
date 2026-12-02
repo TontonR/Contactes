@@ -85,11 +85,15 @@ class MainActivity : AppCompatActivity() {
 
         // TODO 3: el botó ha de tornar a carregar els contactes.
         //
-        //         btnActualitza.setOnClickListener { ... }
+        //
+        btnActualitza.setOnClickListener { carrega() }
 
         // TODO 4: el mètode demanaPermisNotificacions() ja està implementat.
         //         Crida'l quan hagis carregat les dades (TODO 5), abans de
         //         mostrar la notificació, i gestiona la denegació (TODO 6).
+        demanaPermisNotificacions()
+        // FALA ESTO!!!
+        // Notificacions.mostraContactesCarregats(this, dades.size)
         carrega()
     }
 
